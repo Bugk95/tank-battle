@@ -563,10 +563,10 @@ function drawGrass(ctx, x, y) {
     ctx.fillStyle = COLORS.grass;
     ctx.fillRect(x, y, CELL_SIZE, CELL_SIZE);
     ctx.fillStyle = 'rgba(255,255,255,0.15)';
-    for (let i = 0; i < 3; i++) {
-        const gx = x + randomInt(5, CELL_SIZE - 10);
-        const gy = y + randomInt(5, CELL_SIZE - 10);
-        ctx.fillRect(gx, gy, 3, 8);
+    // 固定的高光位置，避免每帧随机导致闪烁
+    const highlights = [[6, 6], [20, 14], [10, 26]];
+    for (const [hx, hy] of highlights) {
+        ctx.fillRect(x + hx, y + hy, 3, 8);
     }
 }
 
